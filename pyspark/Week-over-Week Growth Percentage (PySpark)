@@ -1,0 +1,14 @@
+# Add prev_week_sales and wow_growth_pct, rounded to 2 decimals.
+# The earliest week has no previous week.
+from pyspark.sql import SparkSession
+from pyspark.sql.functions import lag,col,round
+from pyspark.sql.window import Window
+w = Window.orderBy(col('week_start'))
+df_result = weekly_sales.withColumn('prev_week_sales',
+                            lag(col('sales')).over(w)).\
+                    select( col('week_start'),
+                    col('sales'),
+                    col('prev_week_sales'),
+                    round((( col('sales') - col('prev_week_sales') )/col('prev_week_sales') ) * 100,2).alias('wow_growth_pct')
+                    )
+df_result.show()
