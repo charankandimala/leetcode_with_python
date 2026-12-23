@@ -1,0 +1,25 @@
+this is to find count no of appears:
+(i+1)*(n-i)
+i is the index
+n is no of elements
+
+if the element is already available then we need to use the below formula
+(i-previousIndex)*(n-i)
+i is the index
+n is no of elements
+
+
+
+class Solution:
+    def appealSum(self, s: str) -> int:
+        seen = {}
+        lens = len(s)
+        tot = 0
+        for i in range(lens):
+            if s[i] not in seen:
+                tot += ((i+1)*(lens-i))
+                seen[s[i]] = i
+            else:
+                tot += ((i-seen[s[i]])*(lens-i))
+                seen[s[i]] = i
+        return tot
